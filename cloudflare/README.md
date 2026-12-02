@@ -4,28 +4,21 @@ This folder runs the whole app on Cloudflare's free plan: one Worker serves the 
 
 Why a Worker and not Cloudflare Pages: Pages only serves static files and cannot host the live WebSocket server. A Worker with static assets gives the same free address from the same Cloudflare dashboard and can run everything.
 
-## Deploy (about 5 minutes, from your Mac)
-1. Make a free account at dash.cloudflare.com (no card needed for the free plan).
-2. In Terminal:
-```
-cd ~/Downloads/patchwire-mvp/cloudflare
-npm install
-npx wrangler login
-npx wrangler deploy
-```
-`login` opens your browser once. The first deploy may ask you to pick a `workers.dev` subdomain. When it finishes it prints your address.
-3. Open the address on your phone. In Chrome choose Install app, or paste it into the Android app's launcher.
+## Deploy the current Whassabi installation
 
-## Or deploy automatically from GitHub (no local tools)
-The repo includes `.github/workflows/cloudflare.yml`. After you put the project on GitHub:
-1. In the Cloudflare dashboard open My Profile > API Tokens > Create Token and use the "Edit Cloudflare Workers" template. Copy the token.
-2. Copy your Account ID (shown on the Workers & Pages overview page).
-3. In your GitHub repo open Settings > Secrets and variables > Actions and add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. Open the Actions tab, choose "Deploy to Cloudflare" and press Run workflow. It deploys only when you press Run workflow (add a `push:` trigger to the workflow file if you want it automatic).
-Keep the token only in GitHub secrets, never in chat, and delete it from Cloudflare if you stop using it.
+Use the existing **Deploy to Cloudflare** GitHub workflow (`.github/workflows/cloudflare.yml`). It verifies/provisions the private R2 backup bucket, generates ignored `wrangler.deploy.toml` with the BACKUPS binding and daily trigger, then deploys that configuration. The owner already configured deployment credentials; their values are not part of the repo.
+
+```sh
+gh workflow run cloudflare.yml --ref main
+```
+
+Wait for that run to succeed and check `/healthz`. A successful Android build or merge does not automatically deploy the Worker. **Do not run a bare production `wrangler deploy` using the base `wrangler.toml`: it omits the generated backup binding and schedule.** For local development, `npx wrangler dev` remains available. For the binding generation and private backup policy, read [OPERATIONS.md](../OPERATIONS.md).
+
+Required GitHub Actions secrets are `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; the token needs Workers deployment access and Account R2 Storage Edit. R2 must be enabled. Never put secret values in chat or commit them. Fresh installations must adapt names and provider permissions deliberately rather than blindly reusing the live account's bucket/configuration.
 
 ## Update later
-Run `npx wrangler deploy` again after changing anything in `public/` or `src/`.
+
+Review/test the source, merge the intended revision, then dispatch the workflow above. Confirm the deployed revision, live assets and health. Keep Firebase, TURN, public origin, app-link fingerprints and backup bindings intact.
 
 ## Optional settings
 - Translation: `npx wrangler secret put ANTHROPIC_API_KEY`

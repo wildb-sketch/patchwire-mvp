@@ -1,0 +1,13 @@
+Take over development of Whassabi (formerly Patchwire), a live voice social app. Read source/CLAUDE_HANDOFF.md, HANDOFF_ROADMAP.md, DESIGN_HISTORY.md and HANDOFF_DOCUMENTS.md in the attached handoff bundle before making changes. If using the GitHub repo directly, these files are at its root.
+
+Repository: https://github.com/wildb-sketch/patchwire-mvp
+Live app: https://patchwire.whassabi.workers.dev
+Working runtime checkpoint: e56d6ca00590a219df11fb6bc1bf14c6762734b0; later handoff edits are documentation-only. Verify current main/worktree before editing.
+
+Preserve the working Android voice lifecycle, mute intent, stage/host policies, TURN, push, room links, chat/file features and private backup bindings. Maintain both existing web clients and both backends when relevant. Android source of truth is mobile/android-src, not the generated mobile/android directory. Use the backup-safe Cloudflare deployment workflow and keep test APK signing stable. Never request secret values in chat or perform a live restore/credential rotation as onboarding work.
+
+The latest owner direction is AI redesign exploration: five genuinely distinct, fun, expressive, visually punchy design series, each showing discovery, live room, messaging and profile. Current logo/colors are not constraints. Arbitrary mixed user avatars must blend; crowded layouts and generic corporate output were rejected. No final redesign was selected or implemented. There are 25 flat/editorial and 12 anime lofi-cozy artwork assets in the bundle, not yet integrated into the six-cover picker.
+
+Email recovery/verification code exists, but Resend is not activated: owner still needs a verified sending domain and private Resend configuration. Gmail was considered then abandoned. Extensive physical Android/Bluetooth/background testing remains deferred; do not claim synthetic tests prove hardware reliability.
+
+First verify and briefly summarize the project state and highest-priority open work. Then continue the owner's selected task. Use short, concrete communication and preserve uncommitted work. Do not invent completed setup, device results, missing files or approvals.

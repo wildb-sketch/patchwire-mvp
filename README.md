@@ -1,4 +1,6 @@
-# Patchwire MVP
+# Whassabi (formerly Patchwire)
+
+For project takeover, start with [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md), [roadmap](HANDOFF_ROADMAP.md), [design history](DESIGN_HISTORY.md), and [document index](HANDOFF_DOCUMENTS.md). These identify the current deployment and distinguish historical setup notes from current instructions.
 
 Live voice rooms app: accounts, discover and join live rooms, speak with host approval, in-room chat, 1:1 messages, invite links.
 
@@ -37,9 +39,9 @@ A host's invitation does not put anyone on stage by itself. The listener gets a 
 A host never loses the room by accident. Leaving as host asks you to hand the room to a co-host or end it for everyone. Starting or joining another room while hosting asks the same, and you can cancel. If a host's connection drops, a co-host takes over, or the room closes when only listeners are left.
 
 ## Voice rooms
-Rooms tab: start a room (you become host and speaker) or join one as a listener. Listeners raise a hand, the host taps Invite or Accept to bring them on stage. Up to 8 people per room.
+Rooms tab: start a room (you become host and speaker) or join one as a listener. Listeners raise a hand, the host taps Invite or Accept to bring them on stage. Up to 8 total participants per room, including listeners.
 Voice runs peer-to-peer (WebRTC) and uses your browser microphone, which needs HTTPS or localhost. Rooms live in server memory and disappear on restart.
-Some strict networks (corporate Wi-Fi, some mobile carriers) block peer-to-peer audio. The backend supplies short-lived TURN credentials; see [Cloudflare TURN setup](cloudflare/TURN.md). Larger rooms may eventually need an SFU such as LiveKit.
+Some strict networks (corporate Wi-Fi, some mobile carriers) block peer-to-peer audio. The backend supplies short-lived Cloudflare TURN credentials; see [Cloudflare TURN setup](cloudflare/TURN.md). Larger rooms may eventually need an SFU such as LiveKit.
 
 ## Optional: translation and corrections
 ```
@@ -67,7 +69,7 @@ Text/voice direct messages and explicit room invitations use Firebase Cloud Mess
 
 ## Known MVP limits
 JSON-file storage on the Node backend (Cloudflare uses Durable Object storage), single server instance. Email recovery and verification require a verified sending domain and backend email credentials.
-Voice rooms are not recorded and have no speaking indicator yet. Moments still shows sample content.
+Voice rooms are not recorded. The UI has audio-level speaking indicators; their physical-device behavior still needs validation. Moments remains sample content.
 
 See [account, safety and operations setup](OPERATIONS.md) for email activation, blocking/reporting, private snapshots, recovery checks, monitoring and validation boundaries.
 
